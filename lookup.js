@@ -67,6 +67,7 @@ const WHOIS_SERVERS = {
   'ee': 'whois.tld.ee',
 
   // Popular ccTLDs & IDNs
+  'si': 'whois.register.si',
   'rf': 'whois.tcinet.ru',
   'uk': 'whois.nic.uk',
   'co.uk': 'whois.nic.uk',
@@ -122,14 +123,14 @@ async function getWhoisServer(domain) {
 
 function queryWhois(domain, server) {
   return new Promise((resolve, reject) => {
-    const client = net.createConnection(43, server, () => {
+    const client = net.createConnection({ port: 43, host: server, family: 4 }, () => {
       client.write(domain + '\r\n');
     });
     let data = '';
     client.on('data', (chunk) => { data += chunk; });
     client.on('end', () => resolve(data));
     client.on('error', (err) => reject(err));
-    client.setTimeout(5000, () => {
+    client.setTimeout(10000, () => {
       client.destroy();
       reject(new Error('WHOIS request timed out'));
     });
@@ -180,7 +181,7 @@ async function checkDomain(domain) {
     // Extract basic WHOIS fields
     const registrar = rawWhois.match(/(?:registrar|registrar-name):\s*(.+)/i)?.[1] || 'Not found';
     const created = rawWhois.match(/(?:created|creation date|created-at):\s*(.+)/i)?.[1] || 'Not found';
-    const paidTill = rawWhois.match(/(?:paid-till|expiration date|registry expiry date):\s*(.+)/i)?.[1] || 'Not found';
+    const paidTill = rawWhois.match(/(?:paid-till|expiration date|registry expiry date|expire):\s*(.+)/i)?.[1] || 'Not found';
 
     console.log(`📋 WHOIS DATA (${whoisServer}):`);
     console.log(`  • Registrar:       ${registrar.trim()}`);
