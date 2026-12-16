@@ -1,5 +1,8 @@
 ```sh
-# tumbleweed fresh install with Gnome
+# tumbleweed fresh install with KDE
+
+# Lenovo laptop sound
+sudo zypper install sof-firmware alsa-ucmconf alsa-utils
 
 # zypper ar -f -n packman http://ftp.gwdg.de/pub/linux/misc/packman/suse/openSUSE_Tumbleweed/ packman
 sudo zypper ar -cfp 999 https://ftp.fau.de/packman/suse/openSUSE_Tumbleweed/ packman
@@ -20,9 +23,9 @@ sudo zypper install brave-browser
 zypper in iw broadcom-wl broadcom-wl-kmp-default
 # reboot and configure wireless
 
-zypper in chromium krusader yakuake vlc git gcc gcc-c++ virtualbox dropbox-cli kdiff3 rar zip krename ktorrent inkscape llvm clang cmake
+zypper in chromium krusader gh git gcc gcc-c++ kdiff3 rar zip krename ktorrent inkscape llvm clang cmake
 
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.4/install.sh | bash
+curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.42.0/install.sh | bash
 
 # hiDPI https://wiki.archlinux.org/index.php/HiDPI
 # System Settings -> Font -> Force DPI: 144
@@ -54,14 +57,6 @@ sudo usermod -a -G dialout $USER
 # [ModifierOnlyShortcuts]
 # Meta=
 
-
-# https://github.com/psifidotos/Latte-Dock
-#
-# Skype
-# wget https://go.skype.com/skypeforlinux-64.rpm
-zypper ar -f https://repo.skype.com/rpm/unstable skypeforlinux
-zypper install skypeforlinux
-#
 # Ham Radio
 zypper ar -f -n hamradio https://download.opensuse.org/repositories/hamradio/openSUSE_Tumbleweed/ hamradio
 zypper in gqrx gnuradio rtl-sdr
@@ -78,11 +73,13 @@ sudo zypper ar https://download.nvidia.com/opensuse/tumbleweed NVIDIA
 
 sudo zypper ar https://packages.microsoft.com/yumrepos/vscode vscode
 
+# https://desktop.telegram.org
+sudo zypper in telegram-desktop
+
 ```
 
 https://zoom.us/download
 
-https://desktop.telegram.org
 
 
 https://github.com/openSUSE/SUSEPrime#hdmi-audio-support-does-not-work
